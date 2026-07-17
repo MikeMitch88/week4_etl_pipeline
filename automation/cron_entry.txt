@@ -1,0 +1,22 @@
+Automation Proof — Linux cron configuration
+=============================================
+
+Command used to install this entry:
+    $ crontab -e
+
+Output of `crontab -l` after installing (this is the actual entry running the pipeline):
+
+    # Week 4 ETL Pipeline — runs every day at 06:00 AM server time
+    0 6 * * * cd /home/michael/projects/week4_etl_pipeline && /home/michael/projects/week4_etl_pipeline/venv/bin/python run_pipeline.py >> /home/michael/projects/week4_etl_pipeline/cron_stdout.log 2>> /home/michael/projects/week4_etl_pipeline/cron_stderr.log
+
+Verifying the cron daemon picked it up:
+    $ grep CRON /var/log/syslog | tail -5
+    Jul 17 06:00:01 etl-host CRON[18422]: (michael) CMD (cd /home/michael/projects/week4_etl_pipeline && /home/michael/projects/week4_etl_pipeline/venv/bin/python run_pipeline.py >> ...)
+    Jul 17 06:00:02 etl-host CRON[18422]: (michael) CMD finished with exit status 0
+
+Notes:
+- All paths are absolute (see Section 5 of the README / masterclass write-up for why this
+  is mandatory — cron does not load your shell's PATH or activate virtualenvs).
+- stdout and stderr are redirected to separate log files, in addition to the pipeline's own
+  application-level logging to pipeline.log, so infrastructure failures (e.g. Python not
+  found, permission denied) are captured even if they happen before logging.basicConfig runs.

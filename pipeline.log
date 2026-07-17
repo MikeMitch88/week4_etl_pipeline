@@ -1,0 +1,76 @@
+2026-07-17 20:17:50,126 | INFO     | ======================================================================
+2026-07-17 20:17:50,126 | INFO     | PIPELINE START: 2026-07-17T20:17:50.126309+00:00
+2026-07-17 20:17:50,126 | INFO     | EXTRACT: reading source file 'data/clean_sensor_data.csv'
+2026-07-17 20:17:50,128 | INFO     | EXTRACT: pulled 25 rows, 7 columns
+2026-07-17 20:17:50,128 | INFO     | TRANSFORM: starting transformation
+2026-07-17 20:17:50,132 | INFO     | TRANSFORM: complete, 25 rows ready for load
+2026-07-17 20:17:50,133 | INFO     | VALIDATE: running Great Expectations quality suite (5 rules)
+2026-07-17 20:17:50,403 | INFO     | VALIDATE: [PASS] expect_column_values_to_not_be_null (column=batch_id, unexpected_count=0)
+2026-07-17 20:17:50,404 | INFO     | VALIDATE: [PASS] expect_column_values_to_be_between (column=temperature_c, unexpected_count=0)
+2026-07-17 20:17:50,404 | INFO     | VALIDATE: [PASS] expect_column_values_to_be_between (column=pressure_psi, unexpected_count=0)
+2026-07-17 20:17:50,404 | INFO     | VALIDATE: [PASS] expect_column_values_to_be_between (column=humidity_pct, unexpected_count=0)
+2026-07-17 20:17:50,404 | INFO     | VALIDATE: [PASS] expect_column_values_to_be_in_set (column=machine_status, unexpected_count=0)
+2026-07-17 20:17:50,404 | INFO     | VALIDATE: all 5 rules passed
+2026-07-17 20:17:50,404 | INFO     | LOAD: connecting to 'warehouse/sensor_warehouse.db'
+2026-07-17 20:17:50,412 | INFO     | LOAD: idempotency check — cleared 0 pre-existing rows for load_date=2026-07-17
+2026-07-17 20:17:50,418 | INFO     | LOAD: inserted 25 rows. Table 'sensor_readings' now has 25 total rows
+2026-07-17 20:17:50,418 | INFO     | PIPELINE SUCCESS: 25 rows loaded
+2026-07-17 20:17:50,418 | INFO     | PIPELINE END: 2026-07-17T20:17:50.418414+00:00 | duration=0:00:00.292105
+2026-07-17 20:17:50,418 | INFO     | ======================================================================
+2026-07-17 20:17:54,313 | INFO     | ======================================================================
+2026-07-17 20:17:54,313 | INFO     | PIPELINE START: 2026-07-17T20:17:54.313790+00:00
+2026-07-17 20:17:54,314 | INFO     | EXTRACT: reading source file 'data/clean_sensor_data.csv'
+2026-07-17 20:17:54,316 | INFO     | EXTRACT: pulled 25 rows, 7 columns
+2026-07-17 20:17:54,316 | INFO     | TRANSFORM: starting transformation
+2026-07-17 20:17:54,322 | INFO     | TRANSFORM: complete, 25 rows ready for load
+2026-07-17 20:17:54,322 | INFO     | VALIDATE: running Great Expectations quality suite (5 rules)
+2026-07-17 20:17:54,605 | INFO     | VALIDATE: [PASS] expect_column_values_to_not_be_null (column=batch_id, unexpected_count=0)
+2026-07-17 20:17:54,605 | INFO     | VALIDATE: [PASS] expect_column_values_to_be_between (column=temperature_c, unexpected_count=0)
+2026-07-17 20:17:54,605 | INFO     | VALIDATE: [PASS] expect_column_values_to_be_between (column=pressure_psi, unexpected_count=0)
+2026-07-17 20:17:54,605 | INFO     | VALIDATE: [PASS] expect_column_values_to_be_between (column=humidity_pct, unexpected_count=0)
+2026-07-17 20:17:54,605 | INFO     | VALIDATE: [PASS] expect_column_values_to_be_in_set (column=machine_status, unexpected_count=0)
+2026-07-17 20:17:54,605 | INFO     | VALIDATE: all 5 rules passed
+2026-07-17 20:17:54,605 | INFO     | LOAD: connecting to 'warehouse/sensor_warehouse.db'
+2026-07-17 20:17:54,606 | INFO     | LOAD: idempotency check — cleared 25 pre-existing rows for load_date=2026-07-17
+2026-07-17 20:17:54,636 | INFO     | LOAD: inserted 25 rows. Table 'sensor_readings' now has 25 total rows
+2026-07-17 20:17:54,636 | INFO     | PIPELINE SUCCESS: 25 rows loaded
+2026-07-17 20:17:54,636 | INFO     | PIPELINE END: 2026-07-17T20:17:54.636798+00:00 | duration=0:00:00.323008
+2026-07-17 20:17:54,636 | INFO     | ======================================================================
+2026-07-17 20:17:58,535 | INFO     | ======================================================================
+2026-07-17 20:17:58,536 | INFO     | PIPELINE START: 2026-07-17T20:17:58.535886+00:00
+2026-07-17 20:17:58,536 | INFO     | EXTRACT: reading source file 'data/dirty_sensor_data.csv'
+2026-07-17 20:17:58,538 | INFO     | EXTRACT: pulled 25 rows, 7 columns
+2026-07-17 20:17:58,538 | INFO     | TRANSFORM: starting transformation
+2026-07-17 20:17:58,542 | INFO     | TRANSFORM: complete, 25 rows ready for load
+2026-07-17 20:17:58,542 | INFO     | VALIDATE: running Great Expectations quality suite (5 rules)
+2026-07-17 20:17:58,802 | INFO     | VALIDATE: [FAIL] expect_column_values_to_not_be_null (column=batch_id, unexpected_count=2)
+2026-07-17 20:17:58,803 | INFO     | VALIDATE: [FAIL] expect_column_values_to_be_between (column=temperature_c, unexpected_count=1)
+2026-07-17 20:17:58,803 | INFO     | VALIDATE: [FAIL] expect_column_values_to_be_between (column=pressure_psi, unexpected_count=1)
+2026-07-17 20:17:58,803 | INFO     | VALIDATE: [FAIL] expect_column_values_to_be_between (column=humidity_pct, unexpected_count=1)
+2026-07-17 20:17:58,803 | INFO     | VALIDATE: [FAIL] expect_column_values_to_be_in_set (column=machine_status, unexpected_count=1)
+2026-07-17 20:17:58,803 | ERROR    | VALIDATE: one or more rules FAILED
+2026-07-17 20:17:58,803 | ERROR    | PIPELINE HALTED: failed rules -> ['expect_column_values_to_not_be_null', 'expect_column_values_to_be_between', 'expect_column_values_to_be_between', 'expect_column_values_to_be_between', 'expect_column_values_to_be_in_set']
+2026-07-17 20:17:58,803 | ERROR    | PIPELINE HALTED: no data was written to the warehouse
+2026-07-17 20:17:58,803 | INFO     | PIPELINE END: 2026-07-17T20:17:58.803332+00:00 | duration=0:00:00.267446
+2026-07-18 00:06:40,051 | INFO     | ======================================================================
+2026-07-18 00:06:40,053 | INFO     | PIPELINE START: 2026-07-17T21:06:40.051771+00:00
+2026-07-18 00:06:40,054 | INFO     | EXTRACT: reading source file 'data/clean_sensor_data.csv'
+2026-07-18 00:06:40,064 | INFO     | EXTRACT: pulled 25 rows, 7 columns
+2026-07-18 00:06:40,065 | INFO     | TRANSFORM: starting transformation
+2026-07-18 00:06:40,089 | INFO     | TRANSFORM: complete, 25 rows ready for load
+2026-07-18 00:06:40,090 | INFO     | VALIDATE: running Great Expectations quality suite (5 rules)
+2026-07-18 00:06:40,092 | INFO     | Created temporary directory '/tmp/tmpg1g8i6j8' for ephemeral docs site
+2026-07-18 00:06:40,094 | INFO     | Loading 'datasources' ->
+[]
+2026-07-18 00:06:40,799 | INFO     | VALIDATE: [PASS] expect_column_values_to_not_be_null (column=batch_id, unexpected_count=0)
+2026-07-18 00:06:40,799 | INFO     | VALIDATE: [PASS] expect_column_values_to_be_between (column=temperature_c, unexpected_count=0)
+2026-07-18 00:06:40,800 | INFO     | VALIDATE: [PASS] expect_column_values_to_be_between (column=pressure_psi, unexpected_count=0)
+2026-07-18 00:06:40,800 | INFO     | VALIDATE: [PASS] expect_column_values_to_be_between (column=humidity_pct, unexpected_count=0)
+2026-07-18 00:06:40,801 | INFO     | VALIDATE: [PASS] expect_column_values_to_be_in_set (column=machine_status, unexpected_count=0)
+2026-07-18 00:06:40,801 | INFO     | VALIDATE: all 5 rules passed
+2026-07-18 00:06:40,802 | INFO     | LOAD: connecting to 'warehouse/sensor_warehouse.db'
+2026-07-18 00:06:40,806 | INFO     | LOAD: idempotency check — cleared 25 pre-existing rows for load_date=2026-07-17
+2026-07-18 00:06:40,824 | INFO     | LOAD: inserted 25 rows. Table 'sensor_readings' now has 25 total rows
+2026-07-18 00:06:40,825 | INFO     | PIPELINE SUCCESS: 25 rows loaded
+2026-07-18 00:06:40,826 | INFO     | PIPELINE END: 2026-07-17T21:06:40.825727+00:00 | duration=0:00:00.773956
+2026-07-18 00:06:40,826 | INFO     | ======================================================================
